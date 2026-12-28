@@ -66,12 +66,37 @@ Caveats: **n = 21, one data source, leave-one-person-out** — every number abov
 
 ## Screenshots
 
-> **TODO — screenshots to retake.** The existing images in `Website_images/` show an earlier brand name and a real person, so they are deliberately not embedded here. Retake these four and save them under `docs/images/`:
->
-> 1. Input page (details + front/side upload) → `docs/images/input-page.png`
-> 2. Results measurement tiles → `docs/images/results-tiles.png`
-> 3. “What the system saw” transparency tab → `docs/images/what-the-system-saw.png`
-> 4. Size suggestion cards → `docs/images/size-cards.png`
+**Input page — your details and front/side photo upload, with the built-in photo guide:**
+
+![FitSense input page: about-you details, front and side photo upload, and the photo guide](Website_images/Screenshot%202026-12-28%20170701.png)
+
+**Results page — photo-quality notes and measurement tiles (Tops, Trousers):**
+
+![FitSense results page: photo-quality notes and measurement tiles for tops and trousers](Website_images/Screenshot%202026-12-28%20171011.png)
+
+**Length measurements, body-shape probabilities, and “you, scaled to your height”:**
+
+![Length measurement tiles, body-shape probabilities, and the scaled-to-height transparency view](Website_images/Screenshot%202026-12-28%20171029.png)
+
+**“What the system saw” — Gradient edges:**
+
+![Gradient-edges transparency view showing the traced silhouette outline](Website_images/Screenshot%202026-12-28%20171043.png)
+
+**“What the system saw” — Where it measured:**
+
+![Measurement lines drawn on the front and side photos](Website_images/Screenshot%202026-12-28%20171100.png)
+
+**“What the system saw” — Frontalised (angle-corrected):**
+
+![Frontalised front view, straightened square-on](Website_images/Screenshot%202026-12-28%20171110.png)
+
+**Size suggestion cards — shirts and T-shirts (recommended, one down, one up):**
+
+![Size cards for shirts and T-shirts with recommended size and alternatives](Website_images/Screenshot%202026-12-28%20171125.png)
+
+**Size suggestion cards — T-shirts and trousers:**
+
+![Size cards for T-shirts and trousers with stock status and length guides](Website_images/Screenshot%202026-12-28%20171144.png)
 
 ## Taking the photos
 
@@ -134,10 +159,9 @@ tools/                 download_body_images.py, audit_and_clean_dataset.py,
                        calibrate_from_csv.py, make_sample_products.py,
                        prepush_check.sh
 tests/                 unittest suites (fusion, learned, recommend, api, vision guard)
-docs/                  project notes (see Documentation); images/ holds the
-                       retake screenshots listed above
+docs/                  project notes (see Documentation)
 run.py                 entry point:  python run.py
-Website_images/        older screenshots (previous brand; not embedded above)
+Website_images/        website screenshots embedded in the Screenshots section above
 ```
 
 **Stack:** Python 3.10–3.12, Flask, MediaPipe, OpenCV, NumPy, Pillow — plain HTML/CSS/JS frontend, no build step.
@@ -210,7 +234,7 @@ Long-form notes live in `docs/` (read this README as the current source of truth
 - **Trained model:** `app/engine/learned_model.json` was trained on features derived from that dataset, so it is included for portfolio / non-commercial evaluation use only.
 - **MediaPipe** (`models/pose_landmarker_heavy.task`) and the Python libraries (Flask, OpenCV, NumPy, Pillow) remain under their own licences — see `NOTICE`.
 - People's photos in `measurement_outputs/` are runtime artefacts — gitignored, never commit them. Handle uploads as biometric-adjacent personal data in any real deployment (consent, retention, deletion).
-- The older screenshots in `Website_images/` are part of this project and covered by the copyright above; please take permission before reusing them.
+- The screenshots in `Website_images/` are part of this project and covered by the copyright above; please take permission before reusing them.
 
 ## Roadmap
 

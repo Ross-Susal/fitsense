@@ -271,3 +271,28 @@ or one commit "Prepare FitSense for public GitHub" works too):
 
 Do not push before re-running `bash tools/prepush_check.sh` on the staged
 tree and re-running the photo-free suite.
+
+## Post-push update — website screenshots embedded
+
+**Why:** owner replaced the website screenshots; the README TODO section
+should now show the real pages.
+
+**Changes:**
+
+- `Website_images/` — owner replaced 8 old screenshots (deleted:
+  `Screenshot 2026-12-22 …` ×8) with 8 new ones
+  (`Screenshot 2026-12-28 …` ×8, current FitSense branding). Image files
+  not edited.
+- `README.md` — TODO placeholder replaced with a Screenshots section
+  embedding all 8 new images in walkthrough order (input page; results
+  tiles; lengths/shape/scaled view; gradient edges; where-it-measured;
+  frontalised; shirt/t-shirt cards; t-shirt/trouser cards), each with a
+  caption. Project-structure lines for `docs/` and `Website_images/`
+  updated accordingly.
+- `docs/images/.gitkeep` — removed (file listed here first): the folder
+  was only a placeholder for retaken screenshots, which now live in
+  `Website_images/` and are embedded from there.
+
+Verified before push: every embedded link resolves to an existing file,
+`tools/prepush_check.sh` passes, photo-free tests pass. Committed and
+pushed as a docs-only follow-up after the initial public push.

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FitSense – Intelligent Body Measurement System: body measurements and size suggestions from a front and a side photo.">
+<meta name="theme-color" content="#0b1f2a">
+<title>FitSense – Intelligent Body Measurement System</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f2a'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v5M7 21v-6.5A2.5 2.5 0 0 1 9.5 12h5A2.5 2.5 0 0 1 17 14.5V21M12 13v8M7 21h10"/></svg>
+      </span>
+      <span class="brand-name">Fit<strong>Sense</strong></span>
+    </div>
+    <div class="topbar-actions">
+      <span class="topbar-pill">2 photos · about 10 seconds</span>
+    </div>
+  </div>
+</header>
+
+<div class="proto-banner" role="note">
+  <div class="wrap proto-banner-in">
+    <span class="proto-pill">Prototype</span>
+    <p>This is a <b>prototype</b> for evaluation. Measurements are estimates and <b>may vary</b> — especially if your clothes are <b>loose, baggy or not close-fitting</b>. Please wear close-fitting clothes for the most reliable result.</p>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Your perfect fit, measured from two photos.</h1>
+    <p>Upload a front and a side photo with your height and weight. FitSense isolates you, scales you to your height, finds your body shape — then measures you and suggests your sizes on the results page.</p>
+    <ol class="steps">
+      <li><b>1</b> Tell us about you</li>
+      <li><b>2</b> Add front &amp; side photos</li>
+      <li><b>3</b> Get measured + sized</li>
+    </ol>
+  </div>
+</section>
+
+<main class="wrap layout">
+<section class="card form-card" id="form-card">
+  <form id="form" novalidate>
+   <div class="form-grid">
+
+    <div>
+      <div class="card-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div><h2>About you</h2><p class="card-sub">These anchor the photo measurements to real body proportions.</p></div>
+      </div>
+
+      <fieldset class="row">
+        <legend>Show me</legend>
+        <label class="pill"><input type="radio" name="gender" value="male" required> Men&rsquo;s</label>
+        <label class="pill"><input type="radio" name="gender" value="female"> Women&rsquo;s</label>
+      </fieldset>
+
+      <fieldset class="row">
+        <legend>How do you like clothes to fit?</legend>
+        <label class="pill"><input type="radio" name="fit" value="slim"> Slim</label>
+        <label class="pill"><input type="radio" name="fit" value="regular" checked> Regular</label>
+        <label class="pill"><input type="radio" name="fit" value="relaxed"> Relaxed</label>
+      </fieldset>
+
+      <div class="row">
+        <div class="field">
+          <label for="height">Height</label>
+          <div class="inline">
+            <input id="height" type="number" step="0.1" min="1" placeholder="e.g. 175">
+            <input id="height-in" type="number" step="0.1" min="0" max="11.9" placeholder="in" class="hidden">
+            <select id="height-unit"><option value="cm">cm</option><option value="ftin">ft / in</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="weight">Weight</label>
+          <div class="inline">
+            <input id="weight" type="number" step="0.1" min="1" placeholder="e.g. 70">
+            <select id="weight-unit"><option value="kg">kg</option><option value="lb">lb</option></select>
+          </div>
+        </div>
+      </div>
+
+      <label class="check"><input type="checkbox" id="use-prior" checked> <span><b>Blend with the height+weight model</b> (trained on tape-measured people). <span class="muted">Untick to see photo-only results.</span></span></label>
+
+      <div class="warn fitted-note"><b>Wear close-fitting clothes.</b> Loose or baggy clothes read bigger than your body, so fitted clothes give the most reliable result.</div>
+    </div>
+
+    <div>
+      <div class="card-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div><h2>Your photos</h2><p class="card-sub">Full body, head to feet. Click a box — or drag &amp; drop a photo onto it. Click a photo again to change it.</p></div>
+      </div>
+
+      <div class="photos">
+        <label class="drop" for="front">
+          <span class="drop-label">Front photo · A-pose</span>
+          <span class="placeholder">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v4M12 9L7.5 13M12 9l4.5 4M12 12l-2.2 8M12 12l2.2 8"/></svg>
+            <strong>Upload front photo</strong>
+            <small>JPG or PNG · face the camera square-on, A-pose</small>
+          </span>
+          <img id="front-prev" alt="Front photo preview">
+          <span class="change-hint">Click to change photo</span>
+          <span class="file-name" id="front-name"></span>
+          <button type="button" class="remove-photo" data-remove="front">Remove photo</button>
+          <input id="front" type="file" accept="image/*">
+        </label>
+
+        <label class="drop" for="side">
+          <span class="drop-label">Side photo</span>
+          <span class="placeholder">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="13" cy="5" r="2.2"/><path d="M13 8v4M13 9l-2 4M13 9l1.5 4M13 12l-1.5 8M13 12l2 8"/></svg>
+            <strong>Upload side photo</strong>
+            <small>JPG or PNG · stand fully sideways, arms hanging</small>
+          </span>
+          <img id="side-prev" alt="Side photo preview">
+          <span class="change-hint">Click to change photo</span>
+          <span class="file-name" id="side-name"></span>
+          <button type="button" class="remove-photo" data-remove="side">Remove photo</button>
+          <input id="side" type="file" accept="image/*">
+        </label>
+      </div>
+
+      <div class="apose">
+        <svg viewBox="0 0 420 330" role="img" aria-label="Diagram of the correct A-pose for the front photo: standing square-on to the camera with arms held slightly away from the sides, about 30 to 45 degrees">
+          <rect x="55" y="18" width="310" height="292" rx="16" fill="#ffffff" opacity=".65"/>
+          <rect x="55" y="18" width="310" height="292" rx="16" fill="none" stroke="#98a2b3" stroke-width="2" stroke-dasharray="7 6"/>
+          <line x1="45" y1="306" x2="375" y2="306" stroke="#98a2b3" stroke-width="3" stroke-linecap="round"/>
+          <line x1="186" y1="118" x2="186" y2="212" stroke="#98a2b3" stroke-width="2" stroke-dasharray="6 5"/>
+          <line x1="234" y1="118" x2="234" y2="212" stroke="#98a2b3" stroke-width="2" stroke-dasharray="6 5"/>
+          <path d="M186 132 A34 34 0 0 1 172 158" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <path d="M234 132 A34 34 0 0 0 248 158" fill="none" stroke="#0f766e" stroke-width="3"/>
+          <line x1="198" y1="170" x2="186" y2="298" stroke="#175263" stroke-width="14" stroke-linecap="round"/>
+          <line x1="222" y1="170" x2="236" y2="298" stroke="#175263" stroke-width="14" stroke-linecap="round"/>
+          <path d="M186 92 Q210 83 234 92 L239 162 Q210 174 181 162 Z" fill="#175263"/>
+          <line x1="188" y1="101" x2="137" y2="180" stroke="#0f766e" stroke-width="13" stroke-linecap="round"/>
+          <line x1="232" y1="101" x2="283" y2="180" stroke="#0f766e" stroke-width="13" stroke-linecap="round"/>
+          <circle cx="210" cy="62" r="24" fill="#14384c"/>
+          <circle cx="137" cy="183" r="9" fill="#0f766e"/>
+          <circle cx="283" cy="183" r="9" fill="#0f766e"/>
+          <text x="102" y="152" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#115e59">30–45°</text>
+          <text x="290" y="152" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#115e59">30–45°</text>
+          <circle cx="338" cy="52" r="21" fill="#12805c"/>
+          <path d="M327 53 l8 8 15-16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="210" y="328" text-anchor="middle" font-family="Arial, sans-serif" font-size="0" fill="#667085">x</text>
+        </svg>
+        <div>
+          <h3>Photo guide — this decides how accurate your sizes are</h3>
+          <ul>
+            <li>Full body, <b>head to feet</b> in the photo, standing straight, feet slightly apart.</li>
+            <li>Plain, uncluttered wall and good light. Camera at <b>chest height</b>, about 3 m away — a low or high camera bends the proportions and the app will warn you.</li>
+            <li>Front photo: stand <b>square-on</b> to the camera (both shoulders level with the lens) in the <b>A-pose</b> shown here — arms <b>slightly away from your sides, about 30–45°</b>, like the letter “A”, palms facing your thighs.</li>
+            <li>Arms hanging straight down also works — the model was trained on both — but don’t press them tight against your body, cross them, or put hands on hips.</li>
+            <li>Side photo: stand fully sideways, arms hanging naturally. Take both photos from the same distance.</li>
+            <li>Wear <b>close-fitting clothes</b> (not baggy) so your outline is clear. Loose clothes make the measurements bigger than you are — the app detects much of this and leans on your height+weight.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+   </div>
+
+    <button id="go" type="submit">Measure me &amp; suggest sizes <span aria-hidden="true">→</span></button>
+    <p class="muted form-note">Submitting takes you to the results page with your measurements, body shape and suggested sizes.</p>
+  </form>
+  <div id="status" role="status"></div>
+</section>
+</main>
+
+<footer class="wrap footer">
+  <p><b>FitSense.</b> Measurements are estimates from photos (see the per-measurement errors on the results page) and are not a substitute for a tape measure where an exact fit matters.</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

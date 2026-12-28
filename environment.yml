@@ -1,0 +1,11 @@
+name: fitsense
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - mediapipe==0.10.21      # pinned: neural-mask reading is version-guarded (vision.py)
+      - flask>=3.0
+      - pillow>=10.0
+      - numpy>=1.26,<2.0        # matches requirements.txt; opencv (cv2) comes with mediapipe

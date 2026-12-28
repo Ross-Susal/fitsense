@@ -1,0 +1,9 @@
+
+# FitSense dependencies
+# Python 3.10–3.12
+
+mediapipe==0.10.21
+flask>=3.0
+pillow>=10.0
+numpy>=1.26,<2.0
+huggingface_hub>=0.20  # only for tools/download_body_images.py (retraining)

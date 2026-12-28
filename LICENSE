@@ -1,0 +1,39 @@
+FitSense – Intelligent Body Measurement System — Copyright Notice
+==============================
+
+Copyright (c) 2026 SUSAL RAHUL ROSS
+All rights reserved.
+
+Permission is granted to view, clone and run this project locally for
+evaluation on a non-commercial basis. Making the copies needed to clone
+and run it locally as permitted above does not require separate permission.
+
+No part of this project — including, but not limited to, its source code,
+trained model files, documentation, website screenshots and other assets in
+this repository — may be copied, modified, distributed, sublicensed, sold,
+published, or otherwise reused, in whole or in part, without the prior
+written permission of the copyright holder.
+
+THIRD-PARTY MATERIAL
+
+This notice does not apply to third-party material included in, or used by,
+the project, which remains under its own respective licences, including:
+
+- MediaPipe (including models/pose_landmarker_heavy.task) and the Python
+  libraries used by this project (such as Flask, OpenCV, NumPy and Pillow),
+  each under its own licence terms.
+- The raw body-measurements training dataset (CC BY-NC-ND 4.0), which is
+  intentionally NOT included in this repository. Downloading, using or
+  redistributing that dataset is governed by its own licence — commercial
+  use requires a licence from the vendor.
+- See the NOTICE file in this repository for attribution details.
+
+DISCLAIMER
+
+THE SOFTWARE AND ALL ACCOMPANYING MATERIAL ARE PROVIDED "AS IS", WITHOUT
+WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+THE USE OR OTHER DEALINGS IN THE SOFTWARE.

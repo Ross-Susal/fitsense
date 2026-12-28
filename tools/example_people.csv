@@ -1,0 +1,3 @@
+person,front,side,height_cm,chest,underbust,waist,hip,shoulder_width,back_width
+anita,photos/anita_front.jpg,photos/anita_side.jpg,162,88,74,70,94,38,36
+ravi,photos/ravi_front.jpg,photos/ravi_side.jpg,176,98,86,84,98,45,41

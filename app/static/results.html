@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="FitSense – Intelligent Body Measurement System: your measurements and size suggestions.">
+<meta name="theme-color" content="#0b1f2a">
+<title>Your results – FitSense</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f2a'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand brand-link" href="/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v5M7 21v-6.5A2.5 2.5 0 0 1 9.5 12h5A2.5 2.5 0 0 1 17 14.5V21M12 13v8M7 21h10"/></svg>
+      </span>
+      <span class="brand-name">Fit<strong>Sense</strong></span>
+    </a>
+    <div class="topbar-actions">
+      <a class="topbar-pill topbar-link" href="/">← Measure again</a>
+    </div>
+  </div>
+</header>
+
+<div class="proto-banner" role="note">
+  <div class="wrap proto-banner-in">
+    <span class="proto-pill">Prototype</span>
+    <p>This is a <b>prototype</b> for evaluation. Measurements are estimates and <b>may vary</b> — especially if your clothes were <b>loose, baggy or not close-fitting</b>. For the most reliable result, re-measure in close-fitting clothes.</p>
+  </div>
+</div>
+
+<section class="page-head">
+  <div class="wrap">
+    <h1>Your measurements &amp; sizes</h1>
+    <p id="result-summary">Your measurements, body shape and suggested sizes from your front and side photos.</p>
+    <div class="actions-row">
+      <a class="btn-link" href="/">← Back to photo input</a>
+      <button type="button" class="secondary" onclick="window.print()">Print / save results</button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap layout">
+  <div id="no-result" class="card empty hidden">
+    <h2>No results yet</h2>
+    <p class="muted">You haven&rsquo;t measured anything in this visit, or the results have expired. Add your front (A-pose) and side photos on the input page and we&rsquo;ll bring you straight back here with your measurements.</p>
+    <p><a class="btn-link" href="/">← Go to photo input</a></p>
+  </div>
+
+  <section id="results" class="hidden">
+    <div id="warnings" class="warnings-grid" aria-label="Notes about your result"></div>
+    <div class="card" id="measurements-card">
+      <div class="between"><h2>Your measurements</h2>
+        <div class="seg"><button type="button" data-unit="cm" class="on">cm</button><button type="button" data-unit="in">inches</button></div></div>
+      <p class="muted please-note"><b>Please note:</b> these are estimates and may vary — if your clothes were loose or not close-fitting, expect the measurements to read larger than your body. Correct any value below with a tape measure if you have one.</p>
+      <div id="mtable" class="meas-groups" aria-label="Measurements"></div>
+      <p class="muted">You can correct any value if you have a tape measure, then press the button to refresh the sizes.</p>
+      <button id="update" type="button" class="secondary">Update sizes with my corrections</button>
+      <p id="disclaimer" class="muted"></p>
+    </div>
+
+    <div class="card shape-card" id="shape-card"><h2>Your body shape</h2><div id="shape"></div></div>
+
+    <div class="card">
+      <h2>What the system saw</h2>
+      <div class="seg tabs"><button type="button" data-tab="person" class="on">1. You, scaled to your height</button><button type="button" data-tab="edges">2. Gradient edges</button><button type="button" data-tab="lines">3. Where it measured</button><button type="button" data-tab="frontal">4. Frontalised (angle-corrected)</button></div>
+      <p class="muted" id="tab-help"></p>
+      <div id="overlays"></div>
+    </div>
+
+    <div id="recs"></div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p><b>FitSense.</b> Measurements are estimates from photos (see the per-measurement errors above) and are not a substitute for a tape measure where an exact fit matters.</p>
+</footer>
+<script src="/static/results.js"></script>
+</body>
+</html>

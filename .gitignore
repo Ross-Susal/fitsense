@@ -1,0 +1,30 @@
+# Generated / runtime files (recreated automatically)
+__pycache__/
+*.py[cod]
+measurement_outputs/
+
+# Raw training dataset: people's photos, CC BY-NC-ND licence - never publish.
+# Re-download with: python tools/download_body_images.py   (see README)
+data/body_measurements_dataset/
+
+# Per-person cleaned training tables (21 real people incl. minors, derived from
+# the CC BY-NC-ND dataset above) - never publish. Regenerated locally by
+# tools/audit_and_clean_dataset.py and tools/extract_features.py.
+data/cleaned/*.csv
+
+# Local environment / OS noise
+.venv/
+venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Spreadsheets are not part of the project (the old Excel lookup was removed)
+*.xlsx
+*.xls
+
+# Sample photos for tests/test_api.py (people's photos — never commit)
+tests/photos/
+
+# Local archive of pruned docs, if recreated inside the repo
+docs_archive_*.zip
